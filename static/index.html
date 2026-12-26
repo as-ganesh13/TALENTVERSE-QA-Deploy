@@ -1,0 +1,526 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#191622">
+    <meta name="description" content="TALENTVERSE - A distinctive recruiter intelligence workspace">
+    <title>TALENTVERSE | Recruiter Workspace</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+
+<section class="login-screen" id="loginScreen">
+    <div class="login-card">
+
+        <a href="/" class="brand login-brand">
+            <span class="brand-symbol">T</span>
+            <span class="brand-name">TALENTVERSE<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="login-eyebrow">
+            <span class="online-dot"></span>
+            SECURE DEMO ENVIRONMENT / 004
+        </div>
+
+        <h1>Good talent deserves <span>a better lens.</span></h1>
+
+        <p class="login-description">
+            Sign in to your recruitment workspace.
+            Your access depends on your assigned demo role.
+        </p>
+
+        <form id="loginForm">
+
+            <label class="login-field">
+                USERNAME
+                <input id="loginUsername" type="text"
+                    placeholder="Enter your username"
+                    autocomplete="username" required>
+            </label>
+
+            <label class="login-field">
+                PASSWORD
+                <input id="loginPassword" type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" required>
+            </label>
+
+            <button type="submit" class="login-button" id="loginButton">
+                Enter workspace <span>↗</span>
+            </button>
+
+            <p id="loginError" class="login-error" role="alert"></p>
+        </form>
+
+        <div class="login-access-note">
+            <span>AVAILABLE DEMO ROLES</span>
+            <div>
+                <strong>RECRUITER</strong>
+                <span>Review + Update</span>
+            </div>
+            <div>
+                <strong>VIEWER</strong>
+                <span>Read Only</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-art">
+        <div class="login-orbit orbit-one"></div>
+        <div class="login-orbit orbit-two"></div>
+        <div class="login-orbit orbit-three"></div>
+        <div class="login-art-core">✳</div>
+        <span class="login-art-caption">TRUST / ACCESS / CONTROL</span>
+    </div>
+</section>
+<div class="app-shell" id="appShell" hidden>
+
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-symbol">T</span>
+            <span class="brand-name">TALENTVERSE<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active">
+                <span class="nav-icon">◈</span>
+                Overview
+                <span class="nav-indicator"></span>
+            </a>
+            <a href="#applications" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Applications
+            </a>
+            <a href="#review" class="nav-link">
+                <span class="nav-icon">◎</span>
+                Recruiter review
+            </a>
+        </nav>
+
+        <div class="sidebar-label secondary-label">YOUR SPACE</div>
+
+        <div class="sidebar-note">
+            <div class="note-orb">✳</div>
+            <div>
+                <strong>Talent, in focus.</strong>
+                <p>One workspace. Every application.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">R</div>
+            <div class="profile-details">
+                <strong>Recruiter workspace</strong>
+                <span>Local demo environment</span>
+            </div>
+            <span class="online-dot"></span>
+        </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="breadcrumb-slash">/</span>
+                <strong>Overview</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="environment-label">
+                    <span class="online-dot"></span>
+                    SYNTHETIC DATA
+                </span>
+
+                <button class="icon-button" id="refreshButton" title="Refresh applications">
+                    ↻
+                </button>
+
+                <span id="sessionRole" class="session-role">DEMO</span>
+<button class="logout-button" id="logoutButton" type="button">Sign out ↗</button>
+<div class="top-avatar">R</div>
+            </div>
+        </header>
+
+        <section class="hero-section">
+
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    RECRUITER INTELLIGENCE / 001
+                </div>
+
+                <h1>
+                    Every application.<br>
+                    <span>One clear picture.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A more thoughtful way to review talent.
+                    Explore applications, follow their journey
+                    and keep every decision in perspective.
+                </p>
+
+                <a class="hero-link" href="#applications">
+                    Explore application stream
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <div class="hero-art">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+                <div class="hero-core">
+                    <span class="core-star">✳</span>
+                    <span class="core-caption">TALENT<br>IN MOTION</span>
+                </div>
+                <div class="orbit-point point-one"></div>
+                <div class="orbit-point point-two"></div>
+                <div class="orbit-point point-three"></div>
+                <div class="orbit-caption">
+                    <span class="mini-dot"></span>
+                    LIVE APPLICATION OVERVIEW
+                </div>
+            </div>
+
+            <div class="hero-bottom">
+                <div>
+                    <span class="hero-number" id="heroTotal">--</span>
+                    <span class="hero-number-label">APPLICATIONS IN MOTION</span>
+                </div>
+                <div class="hero-bottom-right">
+                    <span class="hero-bottom-caption">A BETTER VIEW OF THE</span>
+                    <strong>Recruitment journey.</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="stats-section">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow light-eyebrow">THE BIG PICTURE</div>
+                    <h2>Application pulse<span>.</span></h2>
+                </div>
+                <span class="section-aside">LIVE FROM YOUR APPLICATION DATA</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card total-card">
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL APPLICATIONS</span>
+                        <span class="stat-symbol">↗</span>
+                    </div>
+                    <div class="stat-value" id="totalCount">--</div>
+                    <div class="stat-bottom">
+                        <span>All applications</span>
+                        <span class="stat-tag">01 / TOTAL</span>
+                    </div>
+                </article>
+
+                <article class="stat-card pending-card">
+                    <div class="stat-top">
+                        <span class="stat-label">PENDING</span>
+                        <span class="stat-symbol">◷</span>
+                    </div>
+                    <div class="stat-value" id="pendingCount">--</div>
+                    <div class="stat-bottom">
+                        <span>Awaiting review</span>
+                        <span class="stat-tag">02 / QUEUE</span>
+                    </div>
+                </article>
+
+                <article class="stat-card open-card">
+                    <div class="stat-top">
+                        <span class="stat-label">OPEN</span>
+                        <span class="stat-symbol">↗</span>
+                    </div>
+                    <div class="stat-value" id="openCount">--</div>
+                    <div class="stat-bottom">
+                        <span>In progress</span>
+                        <span class="stat-tag">03 / ACTIVE</span>
+                    </div>
+                </article>
+
+                <article class="stat-card closed-card">
+                    <div class="stat-top">
+                        <span class="stat-label">CLOSED</span>
+                        <span class="stat-symbol">✓</span>
+                    </div>
+                    <div class="stat-value" id="closedCount">--</div>
+                    <div class="stat-bottom">
+                        <span>Review completed</span>
+                        <span class="stat-tag">04 / DONE</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="distribution-panel">
+                <div class="distribution-header">
+                    <div>
+                        <span class="eyebrow light-eyebrow">STATUS COMPOSITION</span>
+                        <h3>Where things stand</h3>
+                    </div>
+                    <span class="distribution-total" id="distributionTotal">-- RECORDS</span>
+                </div>
+
+                <div class="distribution-track">
+                    <div class="distribution-segment pending-segment" id="pendingBar"></div>
+                    <div class="distribution-segment open-segment" id="openBar"></div>
+                    <div class="distribution-segment closed-segment" id="closedBar"></div>
+                </div>
+
+                <div class="distribution-legend">
+                    <span><i class="legend-dot pending-dot"></i> Pending <strong id="pendingLegend">--</strong></span>
+                    <span><i class="legend-dot open-dot"></i> Open <strong id="openLegend">--</strong></span>
+                    <span><i class="legend-dot closed-dot"></i> Closed <strong id="closedLegend">--</strong></span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="insights-section" id="insights">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow light-eyebrow">BEYOND THE NUMBERS / 003</div>
+            <h2>Talent intelligence<span>.</span></h2>
+        </div>
+        <span class="section-aside">LIVE DATA VISUALIZATION</span>
+    </div>
+
+    <div class="charts-grid">
+
+        <article class="chart-panel">
+            <span class="eyebrow light-eyebrow">01 / STATUS ANALYTICS</span>
+            <h3>Application composition</h3>
+            <div class="status-donut" id="statusDonut">
+                <div class="donut-center">
+                    <strong id="donutTotal">--</strong>
+                    <span>APPLICATIONS</span>
+                </div>
+            </div>
+            <div class="chart-legend" id="statusChartLegend"></div>
+        </article>
+
+        <article class="chart-panel">
+            <span class="eyebrow light-eyebrow">02 / ROLE ANALYTICS</span>
+            <h3>Application by role</h3>
+            <div class="role-chart" id="roleChart"></div>
+        </article>
+
+        <article class="chart-panel">
+            <span class="eyebrow light-eyebrow">03 / REVIEWER ANALYTICS</span>
+            <h3>Reviewer composition</h3>
+            <div class="reviewer-chart" id="reviewerChart"></div>
+        </article>
+
+    </div>
+
+    <div class="insight-strip">
+        <div class="insight-symbol">✳</div>
+        <div class="insight-copy">
+            <span class="eyebrow light-eyebrow">SIGNALS FROM YOUR DATA</span>
+            <h3 id="insightHeadline">Discovering recruitment patterns...</h3>
+            <p id="insightDescription">Insights will be calculated from your application records.</p>
+        </div>
+        <div class="insight-index">DATA INSIGHT / 01</div>
+    </div>
+
+</section>
+<section class="applications-section" id="applications">
+
+            <div class="section-heading application-heading">
+                <div>
+                    <div class="eyebrow light-eyebrow">THE APPLICATION UNIVERSE</div>
+                    <h2>Find your focus<span>.</span></h2>
+                </div>
+
+                <span class="section-aside">BROWSE / FILTER / REVIEW</span>
+            </div>
+
+            <div class="filter-workspace">
+
+                <div class="filter-top">
+                    <div class="search-box">
+                        <span class="search-icon">⌕</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search application ID..."
+                            aria-label="Search applications"
+                        >
+                        <span class="search-hint">SEARCH</span>
+                    </div>
+
+                    <label class="role-select-label">
+                        <span>ROLE</span>
+                        <select id="roleFilter" aria-label="Filter by role">
+                            <option value="all">All roles</option>
+                            <option value="owner">Owner</option>
+                            <option value="agent">Agent</option>
+                            <option value="requester">Requester</option>
+                        </select>
+                    </label>
+
+                    <label class="role-select-label">
+                        <span>REVIEWER</span>
+                        <select id="reviewerFilter" aria-label="Filter by reviewer">
+                            <option value="all">All reviewers</option>
+                            <option value="recruiter">Recruiter</option>
+                            <option value="viewer">Viewer</option>
+                        </select>
+                    </label>
+                    <button class="reset-button" id="resetFilters">Reset filters ↺</button>
+                </div>
+
+                <div class="status-filter-row">
+                    <div class="filter-intro">
+                        STATUS FILTER
+                        <span>Choose a view</span>
+                    </div>
+
+                    <div class="status-tabs" id="statusFilters">
+                        <button class="status-tab active" data-status="all">
+                            All <span id="allFilterCount">--</span>
+                        </button>
+                        <button class="status-tab" data-status="pending">
+                            Pending <span id="pendingFilterCount">--</span>
+                        </button>
+                        <button class="status-tab" data-status="open">
+                            Open <span id="openFilterCount">--</span>
+                        </button>
+                        <button class="status-tab" data-status="closed">
+                            Closed <span id="closedFilterCount">--</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="application-workspace">
+
+                <section class="application-list-panel">
+                    <div class="list-panel-header">
+                        <div>
+                            <span class="eyebrow light-eyebrow">APPLICATION STREAM</span>
+                            <h3>Your applications</h3>
+                        </div>
+                        <span class="result-count" id="resultCount">Loading...</span>
+                    </div>
+
+                    <div class="application-list" id="applicationList">
+                        <div class="loading-state">
+                            <span class="loading-spinner"></span>
+                            <p>Finding your applications...</p>
+                        </div>
+                    </div>
+
+                    <div class="list-footer">
+                        <span>SHOWING <strong id="visibleCount">0</strong> RESULTS</span>
+                        <span>POWERED BY TALENTVERSE DATA</span>
+                    </div>
+                </section>
+
+                <aside class="review-panel" id="review">
+
+                    <div class="review-panel-heading">
+                        <div>
+                            <span class="eyebrow light-eyebrow">RECRUITER DESK / 002</span>
+                            <h3>Review space<span>.</span></h3>
+                        </div>
+                        <span class="review-icon">◎</span>
+                    </div>
+
+                    <div class="review-placeholder" id="reviewPlaceholder">
+                        <div class="review-orbit">
+                            <span>◎</span>
+                        </div>
+                        <h4>Your next review<br>starts here.</h4>
+                        <p>Select an application from the stream to explore its details and update its review status.</p>
+                        <span class="placeholder-index">SELECT AN APPLICATION ↖</span>
+                    </div>
+
+                    <div class="review-details" id="reviewDetails" hidden>
+
+                        <div class="selected-label">
+                            <span class="online-dot"></span>
+                            SELECTED APPLICATION
+                        </div>
+
+                        <div class="review-id" id="reviewApplicationId">--</div>
+
+                        <div class="review-status-row">
+                            <span class="detail-label">CURRENT STATUS</span>
+                            <span id="reviewStatusBadge" class="status-badge">--</span>
+                        </div>
+
+                        <div class="review-divider"></div>
+
+                        <div class="review-field">
+                            <span class="detail-label">APPLICATION ROLE</span>
+                            <strong id="reviewRole">--</strong>
+                        </div>
+
+                        <div class="review-field">
+                            <span class="detail-label">REVIEWER ROLE</span>
+                            <strong id="reviewReviewer">--</strong>
+                        </div>
+
+                        <div class="review-field">
+                            <span class="detail-label">SUBMITTED DATE VALUE</span>
+                            <strong id="reviewDate">--</strong>
+                        </div>
+
+                        <div class="review-divider"></div>
+
+                        <div class="update-box">
+                            <span class="detail-label">UPDATE APPLICATION STATUS</span>
+                            <select id="newStatus">
+                                <option value="pending">Pending</option>
+                                <option value="open">Open</option>
+                                <option value="closed">Closed</option>
+                            </select>
+                            <button class="update-button" id="updateStatusButton">
+                                Save status update <span>↗</span>
+                            </button>
+                            <p class="update-message" id="updateMessage" aria-live="polite"></p>
+                        </div>
+
+                    </div>
+
+                    <div class="review-panel-footer">
+                        <span>TALENTVERSE / REVIEW MODULE</span>
+                        <span>LOCAL DEMO</span>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            <div class="footer-brand">TALENTVERSE<span>.</span></div>
+            <span>A MORE THOUGHTFUL WAY TO REVIEW TALENT.</span>
+            <span>SWYNEX / TASK 03</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
+
+
+

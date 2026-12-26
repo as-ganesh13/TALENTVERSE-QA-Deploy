@@ -1,0 +1,11 @@
+﻿test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"HTTP 200 and 24 application records","Dashboard and assets loaded; authenticated GET returned 24 records; automated test passed",PASS,tests/test_dashboard.py
+T02,Missing or empty input,"HTTP 422 Validation Error","Authenticated incomplete application request returned HTTP 422",PASS,tests/test_dashboard.py
+T03,Constraint violation,"HTTP 422 Validation Error","Unsupported status value hired returned HTTP 422",PASS,tests/test_dashboard.py
+T04,Unauthenticated access,"HTTP 401 Unauthorized","Application GET without token returned HTTP 401",PASS,tests/test_security.py
+T05,Viewer unauthorized update,"HTTP 403 Forbidden","Viewer PATCH request returned HTTP 403",PASS,tests/test_security.py
+T06,Invalid forward transition,"HTTP 409 Conflict","Pending to closed transition was rejected with HTTP 409",PASS,tests/test_security.py
+T07,Invalid reverse transition,"HTTP 409 Conflict","Open to pending transition was rejected with HTTP 409",PASS,tests/test_security.py
+T08,Closed application reopening,"HTTP 409 Conflict","Closed to open transition was rejected with HTTP 409",PASS,tests/test_security.py
+T09,Valid recruiter transition,"HTTP 200 OK","Recruiter successfully changed pending to open in isolated test database",PASS,tests/test_security.py
+T10,Invalid authentication token,"HTTP 401 Unauthorized","Invalid bearer token was rejected with HTTP 401",PASS,tests/test_security.py
